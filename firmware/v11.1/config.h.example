@@ -1,0 +1,10 @@
+// ============================================================
+//  Настройки WiFi и OTA
+//  1. Скопируй этот файл и переименуй в config.h
+//  2. Заполни свои данные
+//  3. config.h не публикуется (добавлен в .gitignore)
+// ============================================================
+
+#define WIFI_SSID  "YOUR_WIFI_SSID"
+#define WIFI_PASS  "YOUR_WIFI_PASSWORD"
+#define OTA_PASS   "YOUR_OTA_PASSWORD"
