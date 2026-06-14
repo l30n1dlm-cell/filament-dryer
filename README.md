@@ -1,4 +1,141 @@
+# 🌡 Filament Dryer on ESP8266
+
+*[Русская версия ниже ⬇](#-сушилка-филамента-на-esp8266)*
+
+DIY filament dryer for 3D printing with temperature/humidity control, web interface, and OTA firmware updates.
+
+![status](https://img.shields.io/badge/status-working-brightgreen)
+![platform](https://img.shields.io/badge/platform-ESP8266-blue)
+
+---
+
+## ✨ Features
+
+- 🎯 Drying profiles: **PLA, PETG, ABS, Custom**
+- 🌡 Two **SHT31** sensors (average temperature and humidity)
+- 📊 Web interface with live chart, mobile-friendly
+- 📶 WiFi control: start/stop/pause, on-the-fly temperature adjustment
+- 🔄 **OTA updates** — flash new firmware without opening the case
+- 💨 Exhaust fan with automatic purge cycle
+- 🛡 Safety: hard temperature limit, sensor checks, thermal fuse
+- 🖥 128x64 OLED display controlled via rotary encoder
+
+---
+
+## 📷 Photos
+
+*(add photos of your build here)*
+
+---
+
+## 🛠 Hardware
+
+| Component | Model |
+|-----------|-------|
+| Controller | Wemos D1 Mini (ESP8266, 4Mb) |
+| Display | 0.96" 128x64 I2C OLED SSD1306 |
+| Sensors | SHT31-D × 2 |
+| Encoder | KY-040 |
+| Heater | PTC 12V 100W |
+| Fans | 4020 12V × 2 (circulation through heater) |
+| Exhaust fan | 12V small fan |
+| Switching | D4184 modules (N-MOSFET) × 3 |
+| DC-DC | MP1584EN (12V → 5V) |
+| Power supply | 12V 10A |
+| Thermal fuse | 240°C (mounted on heater body) |
+| Enclosure | ~10L, sealed, insulated |
+
+Full pinout and wiring diagram — see [docs/wiring.md](docs/wiring.md)
+
+---
+
+## 📦 Firmware
+
+| Version | Description |
+|---------|--------------|
+| [v10.1](firmware/v10.1/) | Dual SHT31, exhaust fan, humidity auto-stop |
+| [v11.1](firmware/v11.1/) | + WiFi, web interface with controls, OTA, drying session chart, proportional heater control |
+
+### Setup (v11.1)
+
+1. Install required libraries (see below)
+2. Copy `config.h.example` → `config.h`, fill in your WiFi and OTA password
+3. Flash via USB the first time
+4. After that — update via OTA (Tools → Port → `dryer-esp8266`)
+
+### Libraries
+
+- [U8g2lib](https://github.com/olikraus/u8g2) — display
+- [EncButton](https://github.com/GyverLibs/EncButton) — rotary encoder
+- [SHT31 (Rob Tillaart)](https://github.com/RobTillaart/SHT31) — sensors
+- ESP8266WiFi, ESP8266WebServer, ArduinoOTA — bundled with ESP8266 core
+- EEPROM, Ticker, Wire — bundled
+
+---
+
+## 🌐 Web Interface
+
+Once connected to WiFi, the IP address is printed to Serial (115200 baud) and shown on the OLED.
+
+Open `http://<IP>` in your phone's browser:
+
+- Temperature and humidity (average + per-sensor readings)
+- Heater / fan / exhaust status
+- Temperature/humidity chart for the whole drying session with a time axis
+- Controls: start with profile/temperature/time selection, pause, stop
+- Manual exhaust fan toggle
+
+---
+
+## 🔌 Serial Commands (for debugging)
+
+```
+fan 0..100        — manual fan control
+heat 0..100       — manual heater control
+exhaust on|off    — exhaust fan
+auto              — return to automatic mode
+status            — current status
+sensors           — individual SHT31 readings
+ip                — device IP address
+```
+
+---
+
+## ⚠️ Safety
+
+- A **240°C thermal fuse** is mounted on the heater body
+- Hard temperature limit at 80°C triggers an emergency shutdown
+- D4184 modules with built-in MOSFET drive circuitry are used —
+  do not connect "bare" transistors without gate resistors
+- The DC-DC converter must be set to exactly 5V before connecting the Wemos
+
+---
+
+## 🗺 Roadmap
+
+- [ ] PID temperature controller
+- [ ] Sensor offset calibration
+- [ ] Telegram notifications on drying completion
+- [ ] Filament moisture meter (separate project based on SHT31 + Wemos)
+
+---
+
+## 🙏 Acknowledgments
+
+This project was developed in collaboration with Claude (Anthropic) —
+from hardware troubleshooting to firmware and web interface development.
+
+---
+
+## 📄 License
+
+MIT — do whatever you want, but at your own risk 🙂
+
+---
+
 # 🌡 Сушилка филамента на ESP8266
+
+*[English version above ⬆](#-filament-dryer-on-esp8266)*
 
 Самодельная сушилка филамента для 3D-печати с контролем температуры, влажности, веб-интерфейсом и OTA-обновлением прошивки.
 
@@ -115,10 +252,11 @@ ip                — IP адрес устройства
 - [ ] Telegram-уведомления о завершении сушки
 - [ ] Влагомер для филамента (отдельный проект на базе SHT31 + Wemos)
 
+---
+
 ## 🙏 Благодарности
 
-Этот проект разрабывался в сотрудничестве с Claude (Anthropic) — 
-от диагностики проблем с железом до написания прошивки и веб-интерфейса.
+Этот проект разрабывался в сотрудничестве с Claude (Anthropic) — от диагностики проблем с железом до написания прошивки и веб-интерфейса.
 
 ---
 
