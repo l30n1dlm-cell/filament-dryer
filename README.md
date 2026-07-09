@@ -24,7 +24,7 @@ DIY filament dryer for 3D printing with temperature/humidity control, web interf
 
 ## 📷 Photos
 
-*(add photos of your build here)*
+https://github.com/l30n1dlm-cell/filament-dryer/issues/1
 
 ---
 
