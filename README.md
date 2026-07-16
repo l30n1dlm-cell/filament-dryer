@@ -9,6 +9,8 @@ DIY filament dryer for 3D printing with temperature/humidity control, web interf
 
 ---
 
+Upgraded to a 1.3" 128x64 OLED display (SH1106 controller, replacing the previous 0.96" SSD1306). This release also brings a redesigned display UI, a desktop-friendly web interface with separate temperature/humidity charts, a tapered exhaust fan schedule, and a fallback WiFi access point for use without a home router. See CHANGELOG.md for full details.
+
 ## ✨ Features
 
 - 🎯 Drying profiles: **PLA, PETG, ABS, Custom**
@@ -143,6 +145,8 @@ MIT — do whatever you want, but at your own risk 🙂
 ![platform](https://img.shields.io/badge/platform-ESP8266-blue)
 
 ---
+
+Заменён дисплей на 1.3" 128x64 OLED (контроллер SH1106, ранее был 0.96" SSD1306). В этой версии также обновлён дизайн экранов, веб-интерфейс адаптирован под компьютер с раздельными графиками температуры и влажности, изменена схема работы вытяжного вентилятора (убывающие интервалы), добавлена резервная точка доступа WiFi для работы без домашнего роутера. Подробности — в CHANGELOG.md.
 
 ## ✨ Возможности
 
